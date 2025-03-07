@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 import Spotlight from "@/components/ui/Spotlight";
 import { MonitorSmartphone, Search, PenTool, BarChart3, Mail, Megaphone } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function Hero() {
   // Marketing icons data using Lucide React icons
@@ -14,28 +17,75 @@ export default function Hero() {
     { name: "Advertising", icon: Megaphone },
   ];
 
+  // Animation variants
+  const fadeIn = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 }
+  };
+
+  const staggerChildren = {
+    hidden: { opacity: 0 },
+    visible: { 
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+
+  const iconHover = {
+    rest: { scale: 1 },
+    hover: { scale: 1.1 }
+  };
+
   return (
     <div className="bg-[#110101] w-full relative overflow-hidden">
       {/* Using the Spotlight component */}
       <Spotlight position="top-left" intensity="medium" color="white" />
       
       {/* Top Section with Tagline and Book Call */}
-      <div className="container  mx-auto px-4 sm:px-6 md:px-16 py-4 flex flex-col sm:flex-row justify-between items-center sm:items-start gap-6 sm:gap-0 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 md:px-16 py-4 flex flex-col sm:flex-row justify-between items-center sm:items-start gap-6 sm:gap-0 relative z-10">
         {/* Tagline */}
-        <div className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl  max-w-xs sm:max-w-sm md:max-w-md text-center sm:text-left">
+        <motion.div 
+          initial="hidden"
+          animate="visible"
+          variants={fadeIn}
+          transition={{ duration: 0.8 }}
+          className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl max-w-xs sm:max-w-sm md:max-w-md text-center sm:text-left"
+        >
           Eagle Agency Tagline 
-        </div>
+        </motion.div>
         
         {/* Book Call Section */}
-        <div className="flex flex-col items-center sm:items-start gap-2 md:gap-4 sm:p-3 md:p-4">
+        <motion.div 
+          initial="hidden"
+          animate="visible"
+          variants={fadeIn}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="flex flex-col items-center sm:items-start gap-2 md:gap-4 sm:p-3 md:p-4"
+        >
           <p className="text-sm md:text-base">Ready to transform your business?</p>
-          <Button variant="primary" size="sm">Book a Call</Button>
-        </div>
+          <motion.div
+            animate={{ 
+              scale: [1, 1.05, 1],
+              transition: { 
+                repeat: Infinity, 
+                duration: 2,
+                ease: "easeInOut" 
+              }
+            }}
+          >
+            <Button variant="primary" size="sm">Book a Call</Button>
+          </motion.div>
+        </motion.div>
       </div>
       
       {/* Hero Image with directly attached Banner */}
       <div className="container mx-auto px-4 sm:px-6 md:px-10 relative z-10">
-        <div className="w-full">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="w-full"
+        >
           {/* Combined image and banner container */}
           <div className="w-full rounded-2xl overflow-hidden">
             {/* Image container without bottom rounding */}
@@ -51,29 +101,49 @@ export default function Hero() {
             </div>
             
             {/* Email Marketing Banner - Directly attached to image */}
-            <div className="w-full text-black bg-[#999089] text-center py-2 sm:py-3 px-2 sm:px-4 font-medium tracking-wider text-xs sm:text-sm md:text-base">
+            <motion.div 
+              initial={{ x: -100, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ duration: 1, delay: 0.5 }}
+              className="w-full text-black bg-[#999089] text-center py-2 sm:py-3 px-2 sm:px-4 font-medium tracking-wider text-xs sm:text-sm md:text-base"
+            >
               +++ Email Marketing Agency Based in India +++
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
       
       {/* Marketing Icons Section */}
-      <div className="container mx-auto px-4 sm:px-6 py-6 md:py-8 relative z-10">
+      <motion.div 
+        variants={staggerChildren}
+        initial="hidden"
+        animate="visible"
+        className="container mx-auto px-4 sm:px-6 py-6 md:py-8 relative z-10"
+      >
         <div className="grid grid-cols-3 md:grid-cols-6 gap-2 sm:gap-4 md:gap-8">
           {marketingIcons.map((item, index) => {
             const IconComponent = item.icon;
             return (
-              <div key={index} className="flex flex-col items-center">
-                <div className="bg-gray-800 p-2 sm:p-3 md:p-4 rounded-full mb-1 sm:mb-2">
+              <motion.div 
+                key={index} 
+                variants={fadeIn}
+                whileHover="hover"
+                initial="rest"
+                animate="rest"
+                className="flex flex-col items-center"
+              >
+                <motion.div 
+                  variants={iconHover}
+                  className="bg-gray-800 p-2 sm:p-3 md:p-4 rounded-full mb-1 sm:mb-2"
+                >
                   <IconComponent className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 lg:w-10 lg:h-10" />
-                </div>
+                </motion.div>
                 <p className="text-xs md:text-sm text-center">{item.name}</p>
-              </div>
+              </motion.div>
             );
           })}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

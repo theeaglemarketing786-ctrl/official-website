@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="container p-6 md:p-10 ">
+    <footer className="container mx-auto py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 lg:px-10">
       <div className="container mx-auto">
         <div className="grid gap-8 md:grid-cols-3 text-center   md:text-left">
           {/* Logo and Social Icons */}
@@ -78,7 +78,7 @@ export default function Footer() {
         </div>
 
         {/* Footer Bottom */}
-        <div className="mt-8 text-center text-gray-500 text-sm  pt-4 border-t border-white ">
+        <div className="mt-8 text-center text-gray-900 text-sm  pt-4 border-t border-white ">
           &copy; {new Date().getFullYear()} Eagle Marketing. All rights reserved.
         </div>
       </div>

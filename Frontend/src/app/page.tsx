@@ -1,12 +1,14 @@
-import Image from "next/image";
-import Button from "@/components/ui/Button";
+
 import Hero from "@/components/hero/Hero";
 import ServiceSection from "@/components/sections/ServiceSection";
 import WhySection from "@/components/sections/WhySection";
 import HowWeWork from "@/components/sections/HowWeWork";
+import TestimonialSection from "@/components/sections/TestimonialSection";
+import ContactCTASection from "@/components/sections/ContactCTASection";
 import { Mail } from "lucide-react";
 
 export default function Home() {
+
   return (
     <>
       <Hero />
@@ -22,16 +24,14 @@ export default function Home() {
       
       <WhySection />
       <HowWeWork />
-      <div className="container p-4">
-        {/* Your main content goes here */}
-        <section className="py-12 text-center">
-          <h1 className="text-4xl font-bold mb-6">Strategic Marketing Solutions</h1>
-          <p className="text-xl mb-8">Transform your business with data-driven marketing strategies</p>
-          <Button variant="primary" size="lg">Learn More</Button>
-        </section>
-
-        {/* Add more sections as needed */}
-      </div>
+      
+      {/* Using the reusable testimonial section component */}
+      <TestimonialSection />
+      
+      {/* New Contact CTA Section with yellow-green background */}
+      <ContactCTASection />
+      
+     
     </>
   );
 }

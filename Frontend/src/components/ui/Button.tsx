@@ -33,8 +33,8 @@ export default function Button({
   
   // Variant styles - with a new "white" variant for the CTA in HowWeWork
   const variantStyles = {
-    primary: "bg-[#ADD8E6] text-black hover:bg-[#8AC7DB] focus:ring-2 focus:ring-[#C5E4F1] focus:ring-opacity-50",
-    secondary: "bg-gray-800 text-white hover:bg-gray-700 focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50",
+    primary: "bg-[#808080] text-black hover:bg-[#606060] focus:ring-2 focus:ring-[#A0A0A0] focus:ring-opacity-50",
+    secondary: "bg-black text-white hover:bg-white hover:text-black focus:ring-2 focus:ring-black focus:ring-opacity-70",
     outline: "bg-transparent border border-white text-white hover:bg-white/10 focus:ring-2 focus:ring-white focus:ring-opacity-50",
     ghost: "bg-transparent text-white hover:bg-white/10 focus:ring-2 focus:ring-white focus:ring-opacity-50",
     white: "bg-white text-blue-600 hover:bg-blue-50 focus:ring-2 focus:ring-white focus:ring-opacity-50 shadow-md",

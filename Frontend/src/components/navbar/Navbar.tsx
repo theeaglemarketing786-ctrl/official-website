@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link"; // Added Link import
 import Button from "@/components/ui/Button";
 import { Menu, X } from "lucide-react"; // Importing icons for menu toggle
 
@@ -25,18 +26,18 @@ export default function Navbar() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          <a href="#home" className="hover:text-primary">HOME</a>
-          <a href="#services" className="hover:text-primary">SERVICES</a>
-          <a href="#about" className="hover:text-primary">ABOUT</a>
-          <a href="#contact" className="hover:text-primary">CONTACT</a>
-          <a href="#work" className="hover:text-primary">WORK</a>
+          <Link href="/" className="hover:text-primary">HOME</Link>
+          <Link href="#blog" className="hover:text-primary">BLOG</Link>
+          <Link href="/work" className="hover:text-primary">WORK</Link>
+          <Link href="/about" className="hover:text-primary">ABOUT</Link>
+          <Link href="/contact" className="hover:text-primary">CONTACT</Link>
         </nav>
 
         {/* Button + Mobile Menu Toggle */}
         <div className="flex items-center gap-4">
           {/* Desktop-only button */}
           <div className="hidden md:block">
-            <Button variant="primary" size="md">LET'S TALK</Button>
+            <Button variant="primary" size="md">LET&apos;S TALK</Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -53,12 +54,12 @@ export default function Navbar() {
       {isOpen && (
         <nav className="md:hidden border-t shadow-md">
           <ul className="flex flex-col space-y-4 p-4 text-center">
-            <li><a href="#home" className="block hover:text-primary" onClick={() => setIsOpen(false)}>HOME</a></li>
-            <li><a href="#services" className="block hover:text-primary" onClick={() => setIsOpen(false)}>SERVICES</a></li>
-            <li><a href="#about" className="block hover:text-primary" onClick={() => setIsOpen(false)}>ABOUT</a></li>
-            <li><a href="#contact" className="block hover:text-primary" onClick={() => setIsOpen(false)}>CONTACT</a></li>
-            <li><a href="#work" className="block hover:text-primary" onClick={() => setIsOpen(false)}>WORK</a></li>
-            <li><Button variant="primary" fullWidth onClick={() => setIsOpen(false)}>LET'S TALK</Button></li>
+            <li><Link href="/" className="block hover:text-primary" onClick={() => setIsOpen(false)}>HOME</Link></li>
+            <li><Link href="#blog" className="block hover:text-primary" onClick={() => setIsOpen(false)}>BLOG</Link></li>
+            <li><Link href="/work" className="block hover:text-primary" onClick={() => setIsOpen(false)}>WORK</Link></li>
+            <li><Link href="/about" className="block hover:text-primary" onClick={() => setIsOpen(false)}>ABOUT</Link></li>
+            <li><Link href="/contact" className="block hover:text-primary" onClick={() => setIsOpen(false)}>CONTACT</Link></li>
+            <li><Button variant="primary" fullWidth onClick={() => setIsOpen(false)}>LET&apos;S TALK</Button></li>
           </ul>
         </nav>
       )}
