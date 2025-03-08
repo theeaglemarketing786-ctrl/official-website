@@ -51,8 +51,8 @@ export default function Spotlight({
     },
     "medium": {
       main: "opacity-5 blur-3xl",
-      secondary: "opacity-10 blur-2xl",
-      accent: "opacity-15 blur-xl"
+      secondary: "opacity-5 blur-2xl",
+      accent: "opacity-5 blur-xl"
     },
     "high": {
       main: "opacity-10 blur-3xl",

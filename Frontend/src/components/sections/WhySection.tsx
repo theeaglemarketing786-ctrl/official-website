@@ -33,8 +33,8 @@ export default function WhySection({ items }: WhySectionProps) {
   const displayItems = items || defaultItems;
 
   return (
-    <section className="bg-[#050000] text-white py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 lg:px-10">
-      <div className="container mx-auto">
+    <section className="container mx-auto bg-[#050000] text-white py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 lg:px-10">
+      <div className="container mx-auto ">
         <div className="flex flex-col md:flex-row md:gap-6 lg:gap-12 xl:gap-24">
           {/* Left Side - Heading */}
           <div className="w-full md:w-1/3 mb-8 md:mb-0 flex  justify-center ">

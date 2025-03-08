@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Button from "@/components/ui/Button";
+import Spotlight from '../ui/Spotlight';
 
 const ServiceCard = ({ icon, title, description }) => (
     <div className="bg-white text-black rounded-2xl shadow-lg w-full p-4 sm:p-6 mb-4 transition-all hover:shadow-xl">
@@ -43,7 +44,7 @@ const HowWeWork = () => {
                     <div className="lg:w-1/2 flex flex-col">
                         <div className="mb-5 sm:mb-6 lg:mb-8">
                             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white">Together we achieve.</h2>
-                            <div className="w-16 sm:w-20 h-1 bg-blue-500 mt-2 sm:mt-3"></div>
+                            {/* <div className="w-16 sm:w-20 h-1 bg-blue-500 mt-2 sm:mt-3"></div> */}
                         </div>
                         
                         <div className="relative w-full h-[250px] sm:h-[350px] md:h-[400px] lg:h-full mb-6 lg:mb-0">
@@ -58,9 +59,9 @@ const HowWeWork = () => {
                     
                     {/* Right Side - Title and Service Cards */}
                     <div className="lg:w-1/2">
-                        <div className="mb-6 sm:mb-8">
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white">How we work?</h2>
-                            <div className="w-12 sm:w-16 h-1 bg-blue-500 mt-2 sm:mt-3"></div>
+                        <div className="relative mb-6 flex flex-col justify-end items-end   md:text-end sm:mb-8">
+                            <h2 className="text-2xl  sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white">How we work?</h2>
+                            <Spotlight position="top-right" intensity="medium" color="white" />
                         </div>
                         
                         <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">

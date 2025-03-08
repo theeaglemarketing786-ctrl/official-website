@@ -4,10 +4,10 @@ export default function Footer() {
   return (
     <footer className="container mx-auto py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 lg:px-10">
       <div className="container mx-auto">
-        <div className="grid gap-8 md:grid-cols-3 text-center   md:text-left">
+        <div className="grid gap-8 md:grid-cols-3 text-center md:text-left">
           {/* Logo and Social Icons */}
-          <div className="flex flex-col items-center  gap-4">
-            <div className="flex flex-col items-center  gap-2">
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-col items-center gap-2">
               <Image
                 src="/footerLogo.svg"
                 alt="Eagle Marketing Logo"
@@ -17,7 +17,7 @@ export default function Footer() {
               />
               <span className="text-xl text-white font-bold">Eagle Marketing</span>
             </div>
-            <div className="flex  gap-4">
+            <div className="flex gap-4">
               {["Facebook", "Twitter", "LinkedIn"].map((platform, index) => (
                 <a key={index} href="#" className="hover:text-gray-400">
                   <span className="sr-only">{platform}</span>
@@ -46,27 +46,11 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Services */}
+          {/* Quick Links */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Services</h3>
+            <h3 className="font-bold text-lg mb-4">Quick Links</h3>
             <ul className="space-y-2 text-gray-900">
-              {["Digital Marketing", "Brand Strategy", "Social Media", "Content Creation"].map(
-                (service, index) => (
-                  <li key={index}>
-                    <a href="#" className="hover:text-white">
-                      {service}
-                    </a>
-                  </li>
-                )
-              )}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h3 className="font-bold text-lg mb-4">Company</h3>
-            <ul className="space-y-2 text-gray-900">
-              {["About Us", "Our Team", "Careers", "Contact"].map((item, index) => (
+              {["About Us", "Blog", "Contact"].map((item, index) => (
                 <li key={index}>
                   <a href="#" className="hover:text-white">
                     {item}
@@ -75,10 +59,34 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
+          {/* Newsletter Subscription */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Subscribe to Newsletter</h3>
+            <div className="mt-2">
+              <form className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="email"
+                  placeholder="Your email address"
+                  className="px-4 py-2 rounded-md border focus:outline-none flex-grow"
+                  required
+                />
+                <button 
+                  type="submit" 
+                  className="bg-white text-gray-900 px-4 py-2 rounded-md hover:bg-gray-200 transition-colors duration-300"
+                >
+                  Subscribe
+                </button>
+              </form>
+              <p className="text-xs mt-2 text-gray-400">
+                Get the latest news and updates delivered to your inbox.
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Footer Bottom */}
-        <div className="mt-8 text-center text-gray-900 text-sm  pt-4 border-t border-white ">
+        <div className="mt-8 text-center text-gray-900 text-sm pt-4 border-t border-white">
           &copy; {new Date().getFullYear()} Eagle Marketing. All rights reserved.
         </div>
       </div>

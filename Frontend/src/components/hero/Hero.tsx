@@ -37,21 +37,21 @@ export default function Hero() {
   };
 
   return (
-    <div className="bg-[#110101] w-full relative overflow-hidden">
+    <div className="container mx-auto px-4 sm:px-6 md:px-16 py-4 bg-[#110101] w-full relative overflow-hidden">
       {/* Using the Spotlight component */}
       <Spotlight position="top-left" intensity="medium" color="white" />
       
       {/* Top Section with Tagline and Book Call */}
-      <div className="container mx-auto px-4 sm:px-6 md:px-16 py-4 flex flex-col sm:flex-row justify-between items-center sm:items-start gap-6 sm:gap-0 relative z-10">
+      <div className=" flex py-4 flex-col sm:flex-row justify-between items-center sm:items-start gap-6 sm:gap-0 relative z-10">
         {/* Tagline */}
         <motion.div 
           initial="hidden"
           animate="visible"
           variants={fadeIn}
           transition={{ duration: 0.8 }}
-          className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl max-w-xs sm:max-w-sm md:max-w-md text-center sm:text-left"
+          className="text-2xl mt-4 sm:text-3xl md:text-5xl lg:text-6xl max-w-xs sm:max-w-sm md:max-w-md text-center sm:text-left"
         >
-          Eagle Agency Tagline 
+          Your Partner In Growth 
         </motion.div>
         
         {/* Book Call Section */}
@@ -73,13 +73,13 @@ export default function Hero() {
               }
             }}
           >
-            <Button variant="primary" size="sm">Book a Call</Button>
+            <Button variant="primary" size="md">BOOK A CALL</Button>
           </motion.div>
         </motion.div>
       </div>
       
       {/* Hero Image with directly attached Banner */}
-      <div className="container mx-auto px-4 sm:px-6 md:px-10 relative z-10">
+      <div className=" relative z-10">
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}

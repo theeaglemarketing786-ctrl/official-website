@@ -1,5 +1,4 @@
 import React from "react";
-import Button from "@/components/ui/Button";
 import Spotlight from "../ui/Spotlight";
 
 interface ServiceSectionProps {
@@ -22,8 +21,8 @@ export default function ServiceSection({
     return (
         <section id="services" className="bg-black text-white py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-8 flex items-center justify-center relative overflow-hidden">
             {/* Using the Spotlight component */}
+            <div className="container relative  mx-auto w-full">
             <Spotlight position="top-left" intensity="medium" color="white" />
-            <div className="container mx-auto w-full">
                 <div className="flex flex-col md:flex-row md:items-start md:gap-6 lg:gap-12">
                     {/* Left Section */}
                     <div className="md:w-1/2 mb-8 md:mb-0 p-2 sm:p-4">
@@ -52,14 +51,12 @@ export default function ServiceSection({
                             </p>
                         </div>
                         
-                        {/* Button */}
-                        <Button
-                            variant="primary"
-                            fullWidth
-                            className="mt-4 sm:mt-6 rounded-xl text-xs sm:text-sm"
+                        {/* Button as div */}
+                        <div
+                            className="mt-4 sm:mt-6 rounded-xl text-xs sm:text-sm w-full bg-[#808080] text-white  py-2 px-4 text-center cursor-pointer"
                         >
-                            More Information
-                        </Button>
+                            Contact For More Information
+                        </div>
                     </div>
                 </div>
             </div>
