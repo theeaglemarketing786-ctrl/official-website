@@ -36,13 +36,17 @@ function markdownToHtml(markdown: string) {
   return html;
 }
 
-// Next.js 15 compliant metadata generation
+// Define params as a Promise to match Next.js 15's expectations
+type Params = Promise<{ slug: string }>;
+
+// Update the metadata function to properly handle Promise params
 export async function generateMetadata({ 
   params 
 }: { 
-  params: { slug: string } 
+  params: Params 
 }): Promise<Metadata> {
-  const post = blogPosts.find((post) => post.slug === params.slug);
+  const { slug } = await params;
+  const post = blogPosts.find((post) => post.slug === slug);
   
   if (!post) {
     return {
@@ -57,20 +61,21 @@ export async function generateMetadata({
   };
 }
 
-// Next.js 15 compliant page component with simplified typing
-export default function BlogDetailPage({ 
+// Update the page component to handle Promise params
+export default async function BlogDetailPage({ 
   params 
 }: { 
-  params: { slug: string } 
+  params: Params 
 }) {
-  const post = blogPosts.find((post) => post.slug === params.slug);
+  const { slug } = await params;
+  const post = blogPosts.find((post) => post.slug === slug);
   
   if (!post) {
     notFound();
   }
   
   // Find previous and next posts for navigation
-  const currentIndex = blogPosts.findIndex((p) => p.slug === post.slug);
+  const currentIndex = blogPosts.findIndex((p) => p.slug === slug);
   const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
   const nextPost = currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null;
 
