@@ -36,16 +36,11 @@ function markdownToHtml(markdown: string) {
   return html;
 }
 
-// TypeScript interface for params
-type Params = {
-  slug: string;
-};
-
-// Next.js App Router metadata generation
+// Next.js 15 compliant metadata generation
 export async function generateMetadata({ 
   params 
 }: { 
-  params: Params 
+  params: { slug: string } 
 }): Promise<Metadata> {
   const post = blogPosts.find((post) => post.slug === params.slug);
   
@@ -62,11 +57,11 @@ export async function generateMetadata({
   };
 }
 
-// Fixed page component with correct parameter typing for Next.js App Router
+// Next.js 15 compliant page component with simplified typing
 export default function BlogDetailPage({ 
   params 
 }: { 
-  params: Params 
+  params: { slug: string } 
 }) {
   const post = blogPosts.find((post) => post.slug === params.slug);
   
