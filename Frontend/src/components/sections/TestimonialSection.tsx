@@ -49,17 +49,7 @@ export default function TestimonialSection({
         <AnimatedTestimonials testimonials={testimonials} autoplay={autoplay} />
       </div>
       
-      {/* Optional testimonial indicators/dots */}
-      <div className="flex justify-center gap-2 mt-6">
-        {testimonials.map((_, index) => (
-          <div 
-            key={index} 
-            className={`h-2 w-2 rounded-full transition-colors duration-300 ${
-              index === 0 ? "bg-white" : "bg-gray-600"
-            }`}
-          />
-        ))}
-      </div>
+    
     </section>
   );
 }

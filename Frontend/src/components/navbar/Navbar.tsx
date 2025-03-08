@@ -28,7 +28,7 @@ export default function Navbar() {
         <nav className="hidden md:flex items-center gap-8">
           <Link href="/" className="hover:text-primary">HOME</Link>
           <Link href="#blog" className="hover:text-primary">BLOG</Link>
-          <Link href="/work" className="hover:text-primary">WORK</Link>
+          {/* <Link href="/work" className="hover:text-primary">WORK</Link> */}
           <Link href="/about" className="hover:text-primary">ABOUT</Link>
           <Link href="/contact" className="hover:text-primary">CONTACT</Link>
         </nav>
@@ -56,7 +56,7 @@ export default function Navbar() {
           <ul className="flex flex-col space-y-4 p-4 text-center">
             <li><Link href="/" className="block hover:text-primary" onClick={() => setIsOpen(false)}>HOME</Link></li>
             <li><Link href="#blog" className="block hover:text-primary" onClick={() => setIsOpen(false)}>BLOG</Link></li>
-            <li><Link href="/work" className="block hover:text-primary" onClick={() => setIsOpen(false)}>WORK</Link></li>
+            {/* <li><Link href="/work" className="block hover:text-primary" onClick={() => setIsOpen(false)}>WORK</Link></li> */}
             <li><Link href="/about" className="block hover:text-primary" onClick={() => setIsOpen(false)}>ABOUT</Link></li>
             <li><Link href="/contact" className="block hover:text-primary" onClick={() => setIsOpen(false)}>CONTACT</Link></li>
             <li><Button variant="primary" fullWidth onClick={() => setIsOpen(false)}>LET&apos;S TALK</Button></li>

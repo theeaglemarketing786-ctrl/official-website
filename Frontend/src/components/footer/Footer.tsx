@@ -15,7 +15,7 @@ export default function Footer() {
                 height={30}
                 className="object-contain"
               />
-              <span className="text-xl font-bold">Eagle Marketing</span>
+              <span className="text-xl text-white font-bold">Eagle Marketing</span>
             </div>
             <div className="flex  gap-4">
               {["Facebook", "Twitter", "LinkedIn"].map((platform, index) => (
