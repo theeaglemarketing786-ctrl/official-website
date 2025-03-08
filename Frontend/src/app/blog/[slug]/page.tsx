@@ -5,7 +5,6 @@ import { blogPosts } from "@/data/content";
 import { Metadata } from "next";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Spotlight from "@/components/ui/Spotlight";
-import { GetStaticPropsContext } from "next"; // Ensure GetStaticPropsContext is imported
 
 // Function to convert Markdown headers to HTML (simple version)
 function markdownToHtml(markdown: string) {
@@ -38,15 +37,15 @@ function markdownToHtml(markdown: string) {
 }
 
 // TypeScript interface for params
-type PageParams = {
+type Params = {
   slug: string;
 };
 
-// Next.js 15 compliant metadata generation
+// Next.js App Router metadata generation
 export async function generateMetadata({ 
   params 
 }: { 
-  params: PageParams 
+  params: Params 
 }): Promise<Metadata> {
   const post = blogPosts.find((post) => post.slug === params.slug);
   
@@ -63,12 +62,12 @@ export async function generateMetadata({
   };
 }
 
-// Next.js 15 compliant page component
-export default function BlogDetailPage({ params }: GetStaticPropsContext<{ slug: string }> ) {
-  if (!params) {
-    notFound();
-  }
-
+// Fixed page component with correct parameter typing for Next.js App Router
+export default function BlogDetailPage({ 
+  params 
+}: { 
+  params: Params 
+}) {
   const post = blogPosts.find((post) => post.slug === params.slug);
   
   if (!post) {
