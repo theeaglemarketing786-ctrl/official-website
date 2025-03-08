@@ -36,7 +36,12 @@ function markdownToHtml(markdown: string) {
   return html;
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+// Fixed type definition for generateMetadata
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string }
+}): Promise<Metadata> {
   const post = blogPosts.find((post) => post.slug === params.slug);
   
   if (!post) {
@@ -52,7 +57,12 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function BlogDetailPage({ params }: { params: { slug: string } }) {
+// Fixed type definition for the page component
+type Props = {
+  params: { slug: string }
+}
+
+export default function BlogDetailPage({ params }: Props) {
   const post = blogPosts.find((post) => post.slug === params.slug);
   
   if (!post) {
