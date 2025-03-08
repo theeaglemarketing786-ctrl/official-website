@@ -58,11 +58,11 @@ export async function generateMetadata({
 }
 
 // Fixed type definition for the page component
-type Props = {
+export default function BlogDetailPage({
+  params
+}: {
   params: { slug: string }
-}
-
-export default function BlogDetailPage({ params }: Props) {
+}) {
   const post = blogPosts.find((post) => post.slug === params.slug);
   
   if (!post) {
