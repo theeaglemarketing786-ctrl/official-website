@@ -36,11 +36,16 @@ function markdownToHtml(markdown: string) {
   return html;
 }
 
-// Fixed type definition for generateMetadata
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string }
+// TypeScript interface for params
+type PageParams = {
+  slug: string;
+};
+
+// Next.js 15 compliant metadata generation
+export async function generateMetadata({ 
+  params 
+}: { 
+  params: PageParams 
 }): Promise<Metadata> {
   const post = blogPosts.find((post) => post.slug === params.slug);
   
@@ -57,12 +62,8 @@ export async function generateMetadata({
   };
 }
 
-// Fixed type definition for the page component
-export default function BlogDetailPage({
-  params
-}: {
-  params: { slug: string }
-}) {
+// Next.js 15 compliant page component
+export default function BlogDetailPage({ params }: { params: PageParams }) {
   const post = blogPosts.find((post) => post.slug === params.slug);
   
   if (!post) {
