@@ -61,7 +61,7 @@ const HowWeWork = () => {
                     <div className="lg:w-1/2">
                         <div className="relative mb-6 flex flex-col justify-end items-end   md:text-end sm:mb-8">
                             <h2 className="text-2xl  sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white">How we work?</h2>
-                            <Spotlight position="top-right" intensity="medium" color="white" />
+{/*                             <Spotlight position="top-right" intensity="medium" color="white" /> */}
                         </div>
                         
                         <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">
