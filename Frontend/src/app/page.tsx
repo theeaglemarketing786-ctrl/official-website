@@ -10,7 +10,7 @@ import { Mail } from "lucide-react";
 export default function Home() {
 
   return (
-    <>
+    < >
       <Hero />
       
       <ServiceSection 

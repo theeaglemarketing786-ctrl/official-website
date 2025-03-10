@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Button from "@/components/ui/Button";
 import Spotlight from "@/components/ui/Spotlight";
 import { MonitorSmartphone, Search, PenTool, BarChart3, Mail, Megaphone } from "lucide-react";
+import { memo } from "react";
 import { motion } from "framer-motion";
+import { BookCallButton } from "@/components/ui/BookCallModal";
 
-export default function Hero() {
-  // Marketing icons data using Lucide React icons
+// Memoize the marketing icons to optimize re-renders
+const MarketingIcons = memo(() => {
   const marketingIcons = [
     { name: "Social Media", icon: MonitorSmartphone },
     { name: "SEO", icon: Search },
@@ -17,6 +18,46 @@ export default function Hero() {
     { name: "Advertising", icon: Megaphone },
   ];
 
+  const fadeIn = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 }
+  };
+
+  const iconHover = {
+    rest: { scale: 1 },
+    hover: { scale: 1.1 }
+  };
+
+  return (
+    <div className="grid grid-cols-3 md:grid-cols-6 gap-2 sm:gap-4 md:gap-8">
+      {marketingIcons.map((item, index) => {
+        const IconComponent = item.icon;
+        return (
+          <motion.div 
+            key={index} 
+            variants={fadeIn}
+            whileHover="hover"
+            initial="rest"
+            animate="rest"
+            className="flex flex-col items-center"
+          >
+            <motion.div 
+              variants={iconHover}
+              className="bg-gray-800 p-2 sm:p-3 md:p-4 rounded-full mb-1 sm:mb-2"
+            >
+              <IconComponent className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 lg:w-10 lg:h-10" />
+            </motion.div>
+            <p className="text-xs md:text-sm text-center">{item.name}</p>
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+});
+
+MarketingIcons.displayName = "MarketingIcons";
+
+export default function Hero() {
   // Animation variants
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
@@ -31,18 +72,13 @@ export default function Hero() {
     }
   };
 
-  const iconHover = {
-    rest: { scale: 1 },
-    hover: { scale: 1.1 }
-  };
-
   return (
     <div className="container mx-auto px-4 sm:px-6 md:px-16 py-4 bg-[#110101] w-full relative overflow-hidden">
       {/* Using the Spotlight component */}
       <Spotlight position="top-left" intensity="medium" color="white" />
       
       {/* Top Section with Tagline and Book Call */}
-      <div className=" flex py-4 flex-col sm:flex-row justify-between items-center sm:items-start gap-6 sm:gap-0 relative z-10">
+      <div className="flex py-4 flex-col sm:flex-row justify-between items-center sm:items-start gap-6 sm:gap-0 relative z-10">
         {/* Tagline */}
         <motion.div 
           initial="hidden"
@@ -63,23 +99,24 @@ export default function Hero() {
           className="flex flex-col items-center sm:items-start gap-2 md:gap-4 sm:p-3 md:p-4"
         >
           <p className="text-sm md:text-base">Ready to transform your business?</p>
-          <motion.div
+          
+          {/* Pass animation props directly to BookCallButton */}
+          <BookCallButton 
             animate={{ 
-              scale: [1, 1.05, 1],
-              transition: { 
-                repeat: Infinity, 
-                duration: 2,
-                ease: "easeInOut" 
-              }
+              scale: [1, 1.05, 1]
             }}
-          >
-            <Button variant="primary" size="md">BOOK A CALL</Button>
-          </motion.div>
+            transition={{ 
+              repeat: Infinity, 
+              duration: 2,
+              ease: "easeInOut" 
+            }}
+            text="BOOK A FREE CALL"
+          />
         </motion.div>
       </div>
       
       {/* Hero Image with directly attached Banner */}
-      <div className=" relative z-10">
+      <div className="relative">
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -113,36 +150,14 @@ export default function Hero() {
         </motion.div>
       </div>
       
-      {/* Marketing Icons Section */}
+      {/* Marketing Icons Section - Using memoized component */}
       <motion.div 
         variants={staggerChildren}
         initial="hidden"
         animate="visible"
         className="container mx-auto px-4 sm:px-6 py-6 md:py-8 relative z-10"
       >
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-2 sm:gap-4 md:gap-8">
-          {marketingIcons.map((item, index) => {
-            const IconComponent = item.icon;
-            return (
-              <motion.div 
-                key={index} 
-                variants={fadeIn}
-                whileHover="hover"
-                initial="rest"
-                animate="rest"
-                className="flex flex-col items-center"
-              >
-                <motion.div 
-                  variants={iconHover}
-                  className="bg-gray-800 p-2 sm:p-3 md:p-4 rounded-full mb-1 sm:mb-2"
-                >
-                  <IconComponent className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 lg:w-10 lg:h-10" />
-                </motion.div>
-                <p className="text-xs md:text-sm text-center">{item.name}</p>
-              </motion.div>
-            );
-          })}
-        </div>
+        <MarketingIcons />
       </motion.div>
     </div>
   );

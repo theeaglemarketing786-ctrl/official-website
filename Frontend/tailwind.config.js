@@ -12,6 +12,7 @@ module.exports = {
       },
       screens: {
         '2xl': '2560px', // Override the 2xl breakpoint to 1440px
+        'xs': '400px',
       }
     },
   },

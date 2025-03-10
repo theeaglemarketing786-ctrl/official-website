@@ -17,24 +17,28 @@ type FAQSectionProps = {
 
 const faqData = [
   {
-    question: "What services do you offer?",
-    answer: "We offer comprehensive email marketing solutions including campaign strategy, email template design, list management, A/B testing, automation, and detailed performance analytics."
+    question: "What types of email marketing campaigns do you offer?",
+    answer: "We handle promotional emails, automated sequences, newsletters, abandoned cart emails, welcome emails, and more."
   },
   {
-    question: "How does your pricing work?",
-    answer: "Our pricing is based on the features you need and the size of your email list. We offer flexible plans to accommodate businesses of all sizes. Contact us for a custom quote tailored to your needs."
+    question: "How can email marketing help my business?",
+    answer: "Email marketing increases customer engagement, boosts sales, improves brand loyalty, and helps retain customers."
   },
   {
-    question: "Do you offer a free trial?",
-    answer: "Yes, we offer a 14-day free trial for all our plans. You can test all features during this period with no obligation to continue."
+    question: "Do you provide email list building services?",
+    answer: "Yes, we help grow your email list organically through lead magnets, signup forms, and audience segmentation strategies."
   },
   {
-    question: "How do you ensure email deliverability?",
-    answer: "We maintain strong sender reputation by following best practices, using authentication protocols like SPF and DKIM, regularly cleaning email lists, and continuously monitoring deliverability metrics."
+    question: "Which email platforms do you work with?",
+    answer: "We work with platforms like Klaviyo, MailChimp, HubSpot, ActiveCampaign, and more."
   },
   {
-    question: "Can I integrate your services with my existing tools?",
-    answer: "Absolutely! Our platform integrates seamlessly with most CRMs, e-commerce platforms, and other marketing tools through our API and built-in integrations."
+    question: "Can you handle email automation and segmentation?",
+    answer: "Absolutely! We set up automated workflows and segment your audience for personalized, high-converting campaigns."
+  },
+  {
+    question: "Do you offer A/B testing for email campaigns?",
+    answer: "Yes, we run A/B tests on subject lines, content, CTAs, and send times to optimize performance."
   }
 ];
 

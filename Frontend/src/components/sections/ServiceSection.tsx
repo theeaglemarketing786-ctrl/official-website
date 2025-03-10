@@ -19,7 +19,7 @@ export default function ServiceSection({
     icon,
 }: ServiceSectionProps) {
     return (
-        <section id="services" className="bg-black text-white py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-8 flex items-center justify-center relative overflow-hidden">
+        <section  className="container mx-auto bg-black   text-white py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-8 flex items-center justify-center relative overflow-hidden">
             {/* Using the Spotlight component */}
             <div className="container relative  mx-auto w-full">
             <Spotlight position="top-left" intensity="medium" color="white" />

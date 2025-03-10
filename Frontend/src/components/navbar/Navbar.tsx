@@ -37,7 +37,7 @@ export default function Navbar() {
         <div className="flex items-center gap-4">
           {/* Desktop-only button */}
           <div className="hidden md:block">
-            <Button variant="primary" size="md">LET&apos;S TALK</Button>
+            <Button isWhatsappButton  variant="primary" size="md">LET&apos;S TALK</Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -59,7 +59,7 @@ export default function Navbar() {
             {/* <li><Link href="/work" className="block hover:text-primary" onClick={() => setIsOpen(false)}>WORK</Link></li> */}
             <li><Link href="/about" className="block hover:text-primary" onClick={() => setIsOpen(false)}>ABOUT</Link></li>
             <li><Link href="/contact" className="block hover:text-primary" onClick={() => setIsOpen(false)}>CONTACT</Link></li>
-            <li><Button variant="primary" fullWidth onClick={() => setIsOpen(false)}>LET&apos;S TALK</Button></li>
+            <li><Button isWhatsappButton  variant="primary"  onClick={() => setIsOpen(false)}>LET&apos;S TALK</Button></li>
           </ul>
         </nav>
       )}

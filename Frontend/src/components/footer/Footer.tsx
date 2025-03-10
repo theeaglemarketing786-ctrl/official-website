@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Button from "@/components/ui/Button";
 
 export default function Footer() {
   return (
@@ -50,10 +51,14 @@ export default function Footer() {
           <div>
             <h3 className="font-bold text-lg mb-4">Quick Links</h3>
             <ul className="space-y-2 text-gray-900">
-              {["About Us", "Blog", "Contact"].map((item, index) => (
+              {[
+                { name: "About Us", link: "/about" },
+                { name: "Blog", link: "/blog" },
+                { name: "Contact", link: "/contact" }
+              ].map((item, index) => (
                 <li key={index}>
-                  <a href="#" className="hover:text-white">
-                    {item}
+                  <a href={item.link} className="hover:text-white">
+                    {item.name}
                   </a>
                 </li>
               ))}
@@ -64,19 +69,21 @@ export default function Footer() {
           <div>
             <h3 className="font-bold text-lg mb-4">Subscribe to Newsletter</h3>
             <div className="mt-2">
-              <form className="flex flex-col sm:flex-row gap-2">
+              <form className="flex flex-col gap-2">
                 <input
                   type="email"
                   placeholder="Your email address"
                   className="px-4 py-2 rounded-md border focus:outline-none flex-grow"
                   required
                 />
-                <button 
+                <Button 
                   type="submit" 
-                  className="bg-white text-gray-900 px-4 py-2 rounded-md hover:bg-gray-200 transition-colors duration-300"
+                  variant="white"
+                  size="md"
+                  className="w-full md:w-auto"
                 >
                   Subscribe
-                </button>
+                </Button>
               </form>
               <p className="text-xs mt-2 text-gray-400">
                 Get the latest news and updates delivered to your inbox.

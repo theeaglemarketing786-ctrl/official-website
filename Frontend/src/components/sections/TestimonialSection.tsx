@@ -37,7 +37,7 @@ export default function TestimonialSection({
   autoplay = true,
 }: TestimonialSectionProps) {
   return (
-    <section className={`py-10 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8 mx-auto rounded-b-2xl bg-black`}>
+    <section className={`container  py-10  sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8 mx-auto rounded-b-2xl bg-black`}>
       {/* Section header */}
       <div className="text-center mb-8 sm:mb-10 md:mb-12">
         <h2 className="text-2xl sm:text-3xl font-bold mb-2 md:mb-3">{title}</h2>

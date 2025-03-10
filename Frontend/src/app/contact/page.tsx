@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
+import { toast } from "react-hot-toast";
 import Button from "@/components/ui/Button";
 import FAQSection from "@/components/sections/FAQSection";
 
@@ -13,8 +13,6 @@ export default function ContactPage() {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState("");
-  const [isError, setIsError] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -26,8 +24,6 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setSubmitMessage("");
-    setIsError(false);
     
     try {
       const response = await fetch('/api/contact', {
@@ -44,12 +40,14 @@ export default function ContactPage() {
         throw new Error(data.message || 'Something went wrong');
       }
       
-      setSubmitMessage(data.message);
+      // Show success toast
+      toast.success('Message sent successfully!');
+      
+      // Clear form fields
       setFormData({ name: "", email: "", company: "", message: "" });
     } catch (error) {
       console.error('Form submission error:', error);
-      setIsError(true);
-      setSubmitMessage(
+      toast.error(
         error instanceof Error 
           ? error.message 
           : "Something went wrong. Please try again."
@@ -103,7 +101,7 @@ export default function ContactPage() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 border rounded-md"
+                  className="w-full px-4 py-2 border rounded-md bg-white text-gray-800 focus:outline-none focus:ring-1 focus:ring-gray-500 transition-all"
                 />
               </div>
               
@@ -118,7 +116,21 @@ export default function ContactPage() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 border rounded-md"
+                  className="w-full px-4 py-2 border rounded-md bg-white text-gray-800 focus:outline-none focus:ring-1 focus:ring-gray-500 transition-all"
+                />
+              </div>
+              
+              <div>
+                <label htmlFor="company" className="block mb-1 font-medium">
+                  Company (Optional)
+                </label>
+                <input
+                  type="text"
+                  id="company"
+                  name="company"
+                  value={formData.company}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border rounded-md bg-white text-gray-800 focus:outline-none focus:ring-1 focus:ring-gray-500 transition-all"
                 />
               </div>
               
@@ -133,7 +145,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-2 border rounded-md"
+                  className="w-full px-4 py-2 border rounded-md bg-white text-gray-800 focus:outline-none focus:ring-1 focus:ring-gray-500 transition-all"
                 />
               </div>
               
@@ -145,18 +157,12 @@ export default function ContactPage() {
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
               </Button>
-              
-              {submitMessage && (
-                <div className={`mt-4 p-3 rounded-md ${isError ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
-                  {submitMessage}
-                </div>
-              )}
             </form>
           </div>
         </div>
 
-          {/* FAQ Section */}
-           <FAQSection  />
+        {/* FAQ Section */}
+        <FAQSection />
       </section>
     </main>
   );

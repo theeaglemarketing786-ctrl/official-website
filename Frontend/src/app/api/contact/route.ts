@@ -1,66 +1,55 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import clientPromise from '@/lib/mongodb';
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { name, email, company, message } = body;
-    
-    // Validate inputs
+    const { name, email, company, message } = await request.json();
+
+    // Validate required fields
     if (!name || !email || !message) {
       return NextResponse.json(
-        { message: 'Name, email, and message are required fields' },
+        { message: 'Name, email, and message are required' },
         { status: 400 }
       );
     }
+
+    // Simple email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return NextResponse.json(
+        { message: 'Please provide a valid email address' },
+        { status: 400 }
+      );
+    }
+
+    // Connect to MongoDB
+    const client = await clientPromise;
+    const db = client.db(process.env.MONGODB_DB || 'eagle_marketing');
     
-    // Create a transporter using SMTP
-    const transporter = nodemailer.createTransport({
-      service: 'gmail', // Or use specific SMTP config: host, port, secure, etc.
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
-    
-    // Compose the email
-    const mailOptions = {
-      from: process.env.EMAIL_FROM || 'noreply@eaglemarketing.com',
-      to: process.env.EMAIL_TO || 'hello@eaglemarketing.com',
-      replyTo: email,
-      subject: `New Contact Form Submission from ${name}`,
-      text: `
-        Name: ${name}
-        Email: ${email}
-        Company: ${company || 'Not provided'}
-        
-        Message:
-        ${message}
-      `,
-      html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Company:</strong> ${company || 'Not provided'}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
-      `,
+    // Store contact in MongoDB
+    const contact = {
+      name,
+      email,
+      company: company || '', // Company is optional
+      message,
+      createdAt: new Date()
     };
     
-    // Send the email
-    await transporter.sendMail(mailOptions);
+    const result = await db.collection('contacts').insertOne(contact);
     
-    // Log the submission (optional)
-    console.log('Contact form submission:', { name, email, company, message });
+    console.log(`Contact form submission stored in MongoDB with ID: ${result.insertedId}`);
+
+    // Return success response
+    return NextResponse.json({ 
+      success: true,
+      message: 'Message sent successfully. We will contact you soon!',
+      contactId: result.insertedId
+    });
     
-    return NextResponse.json(
-      { message: 'Thanks for reaching out! We\'ll get back to you soon.' },
-      { status: 200 }
-    );
   } catch (error) {
     console.error('Error processing contact form:', error);
     return NextResponse.json(
-      { message: 'Something went wrong. Please try again.' },
+      { message: 'Failed to process your message. Please try again later.' },
       { status: 500 }
     );
   }

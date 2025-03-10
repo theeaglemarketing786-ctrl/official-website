@@ -15,11 +15,10 @@ export default function ContactCTASection({
   title = "Ready to transform your marketing strategy?",
   subtitle = "Let us help you reach your target audience and drive real business results.",
   buttonText = "Get in Touch",
-  onButtonClick = () => {},
   className = ""
 }: ContactCTASectionProps) {
   return (
-    <section className={`py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-8 ${className}`}>
+    <section className={`py-8  container mx-auto  sm:py-12 md:py-16 px-4 sm:px-6 md:px-8 ${className}`}>
       <div className="container mx-auto bg-[#F2FF93] rounded-3xl overflow-hidden">
         <div className="px-6 sm:px-8 md:px-12 lg:px-16 py-10  ">
           {/* Ring image aligned with content */}
@@ -49,8 +48,8 @@ export default function ContactCTASection({
             <div className="flex md:flex-shrink-0 mt-4 md:mt-0">
               <Button 
                 variant="secondary" 
-                size="lg" 
-                onClick={onButtonClick}
+                size="lg"
+                to="/contact" 
                 className="shadow-lg hover:shadow-xl transition-shadow w-full md:w-auto"
               >
                 {buttonText}
