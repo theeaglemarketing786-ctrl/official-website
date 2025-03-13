@@ -13,7 +13,7 @@ const founder = {
     name: "Umar Moosa",
     role: "Founder & CEO",
     experience: "Committed to ROI-focused email marketing, blending creativity with analytics to create campaigns that truly connect.",
-    image: "/founders/umar.png",
+    image: "/umar.png",
 };
 
 // Team member data for better maintainability
@@ -23,7 +23,7 @@ const teamMembers = [
         name: "Karthikeyan",
         role: "Marketing Automation Specialist",
         experience: "8+ years in marketing automation with expertise in Adobe Marketo, Oracle Eloqua, and Salesforce Marketing Cloud",
-        image: "/freelancers/karthikeyan.png",
+        image: "/karthikeyan.png",
         tag: "Automation Expert"
     },
     {
@@ -31,7 +31,7 @@ const teamMembers = [
         name: "Ravinderpal Singh",
         role: "Email Marketing Strategist",
         experience: "6+ years helping 105+ brands across 26+ countries enhance revenue and retention",
-        image: "/freelancers/ravinderpal.png",
+        image: "/ravinderpal.png",
         tag: "Strategy Specialist"
     },
     {
@@ -39,7 +39,7 @@ const teamMembers = [
         name: "Chirag",
         role: "Klaviyo Email Marketing Specialist",
         experience: "Specializes in high-converting email campaigns and automated flows for eCommerce brands",
-        image: "/freelancers/chirag.png",
+        image: "/chirag.png",
         tag: "eCommerce Pro"
     },
 ];
