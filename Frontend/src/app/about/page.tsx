@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const founder = {
     name: "Umar Moosa",
     role: "Founder & CEO",
-    experience: "Committed to ROI-focused email marketing, blending creativity with analytics to create campaigns that truly connect.",
+    experience: "Umar Moosa is the driving force behind Eagle Marketing, bringing a passion for strategic email marketing that delivers real results. With years of experience helping businesses scale through data-driven email campaigns, Umar has worked with brands across industries to boost engagement, retention, and revenue.",
     image: "/Umar.png",
 };
 
