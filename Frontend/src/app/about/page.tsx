@@ -56,6 +56,7 @@ const TeamMember = ({ member, isFounder = false }: { member: typeof teamMembers[
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 60vw"
                     loading="lazy"
+                    unoptimized={true}
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
                     {/* Empty for design only */}
@@ -67,7 +68,7 @@ const TeamMember = ({ member, isFounder = false }: { member: typeof teamMembers[
 
     // Regular team member
     return (
-        <div className="relative w-full h-[250px] rounded-2xl  overflow-hidden group">
+        <div className="relative w-full h-[250px] rounded-2xl overflow-hidden group">
             <div className="w-full h-full">
                 <Image
                     src={member.image}
@@ -75,6 +76,7 @@ const TeamMember = ({ member, isFounder = false }: { member: typeof teamMembers[
                     fill
                     className="object-cover"
                     loading="lazy"
+                    unoptimized={true}
                 />
             </div>
             <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center p-4">
@@ -166,6 +168,7 @@ export default function AboutPage() {
                                         width={24}
                                         height={24}
                                         className="object-contain"
+                                        unoptimized={true}
                                     />
                                 </div>
                                 <div>
@@ -186,6 +189,7 @@ export default function AboutPage() {
                                         width={24}
                                         height={24}
                                         className="object-contain"
+                                        unoptimized={true}
                                     />
                                 </div>
                                 <div>
@@ -210,6 +214,7 @@ export default function AboutPage() {
                                 className="object-contain"
                                 sizes="(max-width: 640px) 90vw, (max-width: 1024px) 75vw, 45vw"
                                 loading="lazy"
+                                unoptimized={true}
                                 priority={false}
                             />
                         </div>
@@ -219,8 +224,6 @@ export default function AboutPage() {
 
             {/* FAQ Section */}
             <FAQSection />
-
-
 
         </main>
     );
