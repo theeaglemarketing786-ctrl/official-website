@@ -13,7 +13,7 @@ const founder = {
     name: "Umar Moosa",
     role: "Founder & CEO",
     experience: "Committed to ROI-focused email marketing, blending creativity with analytics to create campaigns that truly connect.",
-    image: "/umar.png",
+    image: "/Umar.png",
 };
 
 // Team member data for better maintainability
