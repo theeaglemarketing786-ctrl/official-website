@@ -48,7 +48,7 @@ const teamMembers = [
 const TeamMember = ({ member, isFounder = false }: { member: typeof teamMembers[0] | typeof founder, isFounder?: boolean }) => {
     if (isFounder) {
         return (
-            <div className="relative aspect-square max-w-[380px] rounded-full border-4 border-amber-500 shadow-xl shadow-amber-900/20 overflow-hidden group mx-auto">
+            <div className="relative aspect-square max-w-[380px] rounded-2xl shadow-xl shadow-amber-900/20 overflow-hidden group mx-auto">
                 <Image
                     src={member.image}
                     alt={`${member.name}, ${member.role}`}
