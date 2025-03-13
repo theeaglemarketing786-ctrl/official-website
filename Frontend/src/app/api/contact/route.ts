@@ -32,6 +32,7 @@ export async function POST(request: Request) {
       email,
       company: company || '', // Company is optional
       message,
+      status: 'new', // Set default status as 'new'
       createdAt: new Date()
     };
     

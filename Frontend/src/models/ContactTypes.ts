@@ -4,5 +4,6 @@ export interface Contact {
   email: string;
   company: string;
   message: string;
+  status: 'new' | 'in-progress' | 'completed';
   createdAt: Date;
 }

@@ -3,6 +3,6 @@ export interface Booking {
   name: string;
   phone: string;
   email: string;
-  status: 'pending' | 'confirmed' | 'completed' | 'cancelled';
+  status: 'pending' | 'attended' | 'completed' | 'cancelled';
   createdAt: Date;
 }
