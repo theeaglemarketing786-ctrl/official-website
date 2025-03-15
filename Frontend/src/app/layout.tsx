@@ -5,6 +5,7 @@ import Navbar from "@/components/navbar/Navbar";
 import Footer from "@/components/footer/Footer";
 import ClientOnly from "@/components/ui/ClientOnly";
 import { Toaster } from "react-hot-toast";
+import LoaderWrapper from "@/components/ui/LoaderWrapper";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -21,11 +22,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <div className="min-h-screen m-4 md:m-6 mx-auto bg-black rounded-2xl text-white">
-          <Navbar />
-          {children}
-        </div>
-        <Footer />
+        <LoaderWrapper>
+          <div className="min-h-screen  md:m-6 mx-auto bg-black rounded-b-2xl md:rounded-2xl text-white">
+            <Navbar />
+            {children}
+          </div>
+          <Footer />
+        </LoaderWrapper>
         
         {/* Wrap Toaster in client-only component to prevent hydration mismatch */}
         <ClientOnly>
