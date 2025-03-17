@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import clientPromise from '@/lib/mongodb';
+import { sendContactConfirmation, sendContactNotification } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
@@ -39,6 +40,19 @@ export async function POST(request: Request) {
     const result = await db.collection('contacts').insertOne(contact);
     
     console.log(`Contact form submission stored in MongoDB with ID: ${result.insertedId}`);
+
+    try {
+      // Send email confirmation to the user
+      await sendContactConfirmation(name, email, message);
+      
+      // Send notification to admin
+      await sendContactNotification(name, email, company, message);
+      
+      console.log('Contact confirmation emails sent successfully');
+    } catch (emailError) {
+      // Log email errors but don't fail the request
+      console.error('Error sending contact emails:', emailError);
+    }
 
     // Return success response
     return NextResponse.json({ 

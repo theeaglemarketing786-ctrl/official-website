@@ -12,7 +12,6 @@ export default function ContactPage() {
     email: "",
     company: "",
     message: "",
-    // No need to add status here as it's set on the server side
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 

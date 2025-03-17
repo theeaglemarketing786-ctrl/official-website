@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import clientPromise from '@/lib/mongodb';
-import { sendWhatsAppMessage, sendWhatsAppTextMessage } from '@/lib/whatsapp';
+import { sendBookingConfirmation, sendBookingNotification } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
@@ -30,31 +30,27 @@ export async function POST(request: Request) {
     const booking = {
       name,
       phone,
-      email: email || '', // Make email optional
+      email: email,
       status: 'pending', // pending, confirmed, completed, cancelled
       createdAt: new Date()
     };
     
     const result = await db.collection('bookings').insertOne(booking);
     
-    // Create greeting message
-    const message = `Hello ${name}, thank you for booking a call with Eagle Marketing! Our team will contact you shortly to schedule your consultation.`;
-    
     try {
-      // First try to send using a template
-      const whatsappResponse = await sendWhatsAppMessage(phone);
-      console.log('WhatsApp template message sent:', whatsappResponse);
-    } catch (whatsappError) {
-      console.error('Error sending template message:', whatsappError);
-      
-      // Fallback to text message if template fails
-      try {
-        const textResponse = await sendWhatsAppTextMessage(phone, message);
-        console.log('WhatsApp text message sent:', textResponse);
-      } catch (textError) {
-        console.error('Error sending text message:', textError);
-        // Continue process even if WhatsApp message fails
+      // Send email notifications using our utility functions
+      if (email) {
+        // Send confirmation to the user if they provided an email
+        const userEmailResponse = await sendBookingConfirmation(name, email, phone);
+        console.log('User confirmation email sent:', userEmailResponse?.messageId);
       }
+      
+      // Always send notification to admin
+      const adminEmailResponse = await sendBookingNotification(name, email, phone);
+      console.log('Admin notification email sent:', adminEmailResponse?.messageId);
+    } catch (emailError) {
+      console.error('Error sending email notification:', emailError);
+      // Continue process even if email sending fails
     }
     
     console.log(`Booking stored in MongoDB with ID: ${result.insertedId}`);
