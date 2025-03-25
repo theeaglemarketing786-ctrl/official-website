@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <main className="container relative  bg-[#110101] rounded-b-2xl min-h-screen mx-auto px-4 py-12 md:py-20">
-      <Spotlight />
+    <main className="container relative  bg-black rounded-b-2xl min-h-screen mx-auto px-4 py-12 md:py-20">
+      {/* <Spotlight /> */}
       
       <section className="max-w-6xl mx-auto mb-16">
         <h1 className="text-4xl md:text-5xl font-bold mb-3">Blog</h1>

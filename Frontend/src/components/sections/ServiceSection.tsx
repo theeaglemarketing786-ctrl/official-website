@@ -22,7 +22,7 @@ export default function ServiceSection({
         <section  className="container mx-auto bg-black   text-white py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-8 flex items-center justify-center relative overflow-hidden">
             {/* Using the Spotlight component */}
             <div className="container relative  mx-auto w-full">
-            <Spotlight position="top-left" intensity="medium" color="white" />
+            {/* <Spotlight position="top-left" intensity="medium" color="white" /> */}
                 <div className="flex flex-col md:flex-row md:items-start md:gap-6 lg:gap-12">
                     {/* Left Section */}
                     <div className="md:w-1/2 mb-8 md:mb-0 p-2 sm:p-4">

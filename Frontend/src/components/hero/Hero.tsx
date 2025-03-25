@@ -73,9 +73,9 @@ export default function Hero() {
   };
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 md:px-16 py-4 bg-[#110101] w-full relative overflow-hidden">
+    <div className="container mx-auto px-4 sm:px-6 md:px-16 py-4 bg-black w-full relative overflow-hidden">
       {/* Using the Spotlight component */}
-      <Spotlight position="top-left" intensity="medium" color="white" />
+      {/* <Spotlight position="top-left" intensity="medium" color="white" /> */}
       
       {/* Top Section with Tagline and Book Call */}
       <div className="flex py-4 flex-col sm:flex-row justify-between items-center sm:items-start gap-6 sm:gap-0 relative z-10">

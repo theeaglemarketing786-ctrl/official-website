@@ -59,7 +59,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="container bg-[#110101] rounded-b-2xl min-h-screen mx-auto px-4 sm:px-6 py-8 md:py-16">
+    <main className="container bg-black rounded-b-2xl min-h-screen mx-auto px-4 sm:px-6 py-8 md:py-16">
       <section className="max-w-4xl mx-auto">
         {/* Updated header with centered title and tagline */}
         <div className="text-center mb-8 md:mb-12">

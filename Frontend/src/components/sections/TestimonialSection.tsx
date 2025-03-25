@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
-
+import Aditya from "@/../public/testimonials/Aditya.jpg"
+import Arshad from "@/../public/testimonials/Arshad.jpg";
 interface TestimonialSectionProps {
   title?: string;
   subtitle?: string;
@@ -13,21 +14,15 @@ interface TestimonialSectionProps {
   const testimonials = [
     {
       quote: "Eagle Marketing transformed our business with their email campaigns. We saw a 40% increase in engagement within just two months!",
-      name: "Sarah Johnson",
-      designation: "Marketing Director, TechCorp",
-      src: "https://avatar.iran.liara.run/public/46",
+      name: "Arshad Khan",
+      designation: "Agency Owner",
+      src: Arshad.src,
     },
     {
       quote: "Their strategic approach and attention to detail helped us reach our target audience effectively. Highly recommended for any business.",
-      name: "Michael Chen",
-      designation: "CEO, GrowthStartup",
-      src: "https://avatar.iran.liara.run/public/58",
-    },
-    {
-      quote: "The team at Eagle Marketing truly understands how to craft compelling email campaigns that convert. Our ROI has never been better.",
-      name: "Jessica Williams",
-      designation: "Sales Manager, RetailBrand",
-      src: "https://avatar.iran.liara.run/public/40",
+      name: "Aditya Kumar Mishra",
+      designation: "Full Stack Developer, Freelancer",
+      src: Aditya.src,
     },
   ];
 

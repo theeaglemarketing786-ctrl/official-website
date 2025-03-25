@@ -93,8 +93,8 @@ const TeamMember = ({ member, isFounder = false }: { member: typeof teamMembers[
 export default function AboutPage() {
 
     return (
-        <main className="container bg-[#110101] rounded-b-2xl  min-h-auto  mx-auto px-4 py-12 md:py-20">
-            <Spotlight />
+        <main className="container bg-black rounded-b-2xl  min-h-auto  mx-auto px-4 py-12 md:py-20">
+            {/* <Spotlight /> */}
 
             <section className="   flex flex-col items-center justify-center text-center">
                 <h1 className="text-4xl max-w-lg font-bold mb-6">Empower Connections with Cold Email Innovation.</h1>
