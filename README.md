@@ -22,7 +22,7 @@ We provide professional marketing services tailored to your business needs. Visi
 
 
 ## License
-This project is proprietary. All rights reserved
+This project is proprietary. All rights reserved.
 
 ## Contact
 Email: support@eagle-marketing.com  
