@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Button from "@/components/ui/Button";
-import Spotlight from '../ui/Spotlight';
+// import Spotlight from '../ui/Spotlight';
 import { motion, useInView } from 'framer-motion';
 import { FaLightbulb, FaChartLine, FaRocket, FaFlask, FaChartBar } from 'react-icons/fa';
 

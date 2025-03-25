@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Spotlight from "@/components/ui/Spotlight";
+// import Spotlight from "@/components/ui/Spotlight";
 import { MonitorSmartphone, Search, PenTool, BarChart3, Mail, Megaphone } from "lucide-react";
 import { memo } from "react";
 import { motion } from "framer-motion";
