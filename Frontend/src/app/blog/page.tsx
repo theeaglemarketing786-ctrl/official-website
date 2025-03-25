@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { blogPosts } from "@/data/content";
 import { Metadata } from "next";
-import Spotlight from "@/components/ui/Spotlight";
+// import Spotlight from "@/components/ui/Spotlight";
 
 export const metadata: Metadata = {
   title: "Blog | Eagle Marketing",

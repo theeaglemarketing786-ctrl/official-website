@@ -1,5 +1,5 @@
 import FAQSection from "@/components/sections/FAQSection";
-import Spotlight from "@/components/ui/Spotlight";
+// import Spotlight from "@/components/ui/Spotlight";
 import { Metadata } from "next";
 import Image from "next/image";
 
