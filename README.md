@@ -9,7 +9,7 @@ Eagle-Marketing is a comprehensive digital marketing solution designed to help b
 - **Analytics Dashboard**: Real-time insights into campaign performance
 - **SEO Optimization**: Tools to improve search engine rankings
 - **Content Calendar**: Plan and organize your content strategy
-- **Lead Generation**: Track and nurture potential customer interactions
+- **Lead Generation**: Track and nurture potential customer interactions.
 
 ## Services
 We provide professional marketing services tailored to your business needs. Visit our website to learn more about how we can help your business grow.
