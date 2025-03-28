@@ -1,7 +1,7 @@
 # Eagle-Marketing
 
 ## Overview
-Eagle-Marketing is a comprehensive digital marketing solution designed to help businesses soar above their competition. Our platform offers integrated marketing tools, analytics, and campaign management capabilities to optimize your marketing efforts.
+Eagle-Marketing is a comprehensive digital marketing solution designed to help businesses soar above their competition. Our platform offers integrated marketing tools, analytics, and campaign management capabilities to optimize your marketing efforts..
 
 ## Features
 - **Social Media Campaign Management**: Schedule and manage posts across multiple platforms
