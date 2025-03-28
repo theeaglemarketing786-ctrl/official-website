@@ -142,7 +142,7 @@ export default function Hero() {
               initial={{ x: -100, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ duration: 1, delay: 0.5 }}
-              className="w-full text-black bg-[#999089] text-center py-2 sm:py-3 px-2 sm:px-4 font-medium tracking-wider text-xs sm:text-sm md:text-base"
+              className="w-full text-black bg-[#8a9da9] text-center py-2 sm:py-3 px-2 sm:px-4 font-medium tracking-wider text-xs sm:text-sm md:text-base"
             >
               +++ Email Marketing Agency Based in India +++
             </motion.div>
