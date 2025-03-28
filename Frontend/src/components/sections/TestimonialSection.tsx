@@ -3,6 +3,7 @@
 import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
 import Aditya from "@/../public/testimonials/Aditya.jpg"
 import Arshad from "@/../public/testimonials/Arshad.jpg";
+import Ayzal from "@/../public/testimonials/Ayzal.jpg";
 interface TestimonialSectionProps {
   title?: string;
   subtitle?: string;
@@ -13,19 +14,27 @@ interface TestimonialSectionProps {
   // Dummy testimonial data
   const testimonials = [
     {
-      quote: "Eagle Marketing transformed our business with their email campaigns. We saw a 40% increase in engagement within just two months!",
+      quote:
+        "Eagle Marketing transformed our business with their email campaigns. We saw a 40% increase in engagement within just two months!",
       name: "Arshad Khan",
-      designation: "Agency Owner",
+      designation: "Agency Owner, Egma",
       src: Arshad.src,
     },
     {
-      quote: "Their strategic approach and attention to detail helped us reach our target audience effectively. Highly recommended for any business.",
+      quote:
+        "Their strategic approach and attention to detail helped us reach our target audience effectively. Highly recommended for any business.",
       name: "Aditya Kumar Mishra",
       designation: "Full Stack Developer, Freelancer",
       src: Aditya.src,
     },
+    {
+      quote:
+        "Eagle Marketing has been a game-changer for our business. Their expertly crafted email campaigns helped us reach our target audience effectively, boosting engagement and conversions. In just two months, we saw a remarkable transformation in our customer outreach and sales. Highly recommend their services for impactful email marketing",
+      name: "Ayzal",
+      designation: "Agency Owner, Zenvix ",
+      src: Ayzal.src,
+    },
   ];
-
 export default function TestimonialSection({
   title = "What Our Clients Say",
   subtitle = "Hear from businesses we've helped succeed",

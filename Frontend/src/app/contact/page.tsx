@@ -63,12 +63,14 @@ export default function ContactPage() {
       <section className="max-w-4xl mx-auto">
         {/* Updated header with centered title and tagline */}
         <div className="text-center mb-8 md:mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2 md:mb-4">Get In Touch</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2 md:mb-4">
+            Get In Touch
+          </h1>
           <p className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto px-2">
             A plan for any stage of your product-led growth journey
           </p>
         </div>
-        
+
         {/* Contact info cards with icons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-8 md:mb-12">
           {/* Phone */}
@@ -76,36 +78,52 @@ export default function ContactPage() {
             <div className="flex justify-center mb-3 md:mb-4">
               <FaPhone className="text-2xl sm:text-3xl text-primary" />
             </div>
-            <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2">Phone</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2">
+              Phone
+            </h3>
             <p className="text-gray-400 text-sm sm:text-base">+918421371281</p>
           </div>
-          
+
           {/* Email */}
           <div className="bg-[#1A1A1A]/80 rounded-lg p-4 sm:p-6 text-center shadow-md">
             <div className="flex justify-center mb-3 md:mb-4">
               <FaEnvelope className="text-2xl sm:text-3xl text-primary" />
             </div>
-            <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2">Email</h3>
-            <p className="text-gray-400 text-sm sm:text-base break-words">hello@eaglemarketing.com</p>
+            <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2">
+              Email
+            </h3>
+            <p className="text-gray-400 text-sm sm:text-base break-words">
+              theeaglemarketing786@gmail.com
+            </p>
           </div>
-          
+
           {/* Location */}
           <div className="bg-[#1A1A1A]/80 rounded-lg p-4 sm:p-6 text-center shadow-md sm:col-span-2 md:col-span-1">
             <div className="flex justify-center mb-3 md:mb-4">
               <FaMapMarkerAlt className="text-2xl sm:text-3xl text-primary" />
             </div>
-            <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2">Address</h3>
-            <p className="text-gray-400 text-sm sm:text-base">123 Marketing Avenue,<br className="hidden sm:block"/> Business District, City</p>
+            <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2">
+              Address
+            </h3>
+            <p className="text-gray-400 text-sm sm:text-base">
+              CSN, Maharashtra
+              <br className="hidden sm:block" /> Business District, City
+            </p>
           </div>
         </div>
-        
+
         {/* Contact form section - Updated with lighter, slightly transparent background */}
         <div className="bg-[#1A1A1A]/80 backdrop-blur-sm rounded-lg p-4 sm:p-6 md:p-8 shadow-lg">
-          <h2 className="text-xl sm:text-2xl font-semibold mb-4 md:mb-6 text-center">Send us a message</h2>
-          
+          <h2 className="text-xl sm:text-2xl font-semibold mb-4 md:mb-6 text-center">
+            Send us a message
+          </h2>
+
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="name" className="block mb-1 font-medium text-sm sm:text-base">
+              <label
+                htmlFor="name"
+                className="block mb-1 font-medium text-sm sm:text-base"
+              >
                 Name
               </label>
               <input
@@ -118,9 +136,12 @@ export default function ContactPage() {
                 className="w-full px-3 sm:px-4 py-2 border rounded-md bg-[#040403] text-white border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-500 transition-all text-sm sm:text-base"
               />
             </div>
-            
+
             <div>
-              <label htmlFor="email" className="block mb-1 font-medium text-sm sm:text-base">
+              <label
+                htmlFor="email"
+                className="block mb-1 font-medium text-sm sm:text-base"
+              >
                 Email
               </label>
               <input
@@ -133,9 +154,12 @@ export default function ContactPage() {
                 className="w-full px-3 sm:px-4 py-2 border rounded-md bg-[#040403] text-white border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-500 transition-all text-sm sm:text-base"
               />
             </div>
-            
+
             <div>
-              <label htmlFor="company" className="block mb-1 font-medium text-sm sm:text-base">
+              <label
+                htmlFor="company"
+                className="block mb-1 font-medium text-sm sm:text-base"
+              >
                 Company (Optional)
               </label>
               <input
@@ -147,9 +171,12 @@ export default function ContactPage() {
                 className="w-full px-3 sm:px-4 py-2 border rounded-md bg-[#040403] text-white border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-500 transition-all text-sm sm:text-base"
               />
             </div>
-            
+
             <div>
-              <label htmlFor="message" className="block mb-1 font-medium text-sm sm:text-base">
+              <label
+                htmlFor="message"
+                className="block mb-1 font-medium text-sm sm:text-base"
+              >
                 Message
               </label>
               <textarea
@@ -162,7 +189,7 @@ export default function ContactPage() {
                 className="w-full px-3 sm:px-4 py-2 border rounded-md bg-[#040403] text-white border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-500 transition-all text-sm sm:text-base"
               />
             </div>
-            
+
             <div className="flex justify-center mt-4 sm:mt-6">
               <Button
                 type="submit"

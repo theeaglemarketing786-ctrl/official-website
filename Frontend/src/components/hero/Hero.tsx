@@ -128,7 +128,7 @@ export default function Hero() {
             {/* Image container without bottom rounding */}
             <div className="w-full relative">
               <Image 
-                src="/hero.png" 
+                src="/hero.jpg" 
                 alt="Eagle Marketing Hero" 
                 width={1920}
                 height={1080}
