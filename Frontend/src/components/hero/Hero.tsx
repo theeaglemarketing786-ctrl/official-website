@@ -29,7 +29,7 @@ const MarketingIcons = memo(() => {
   };
 
   return (
-    <div className="grid grid-cols-3 md:grid-cols-6 gap-2 sm:gap-4 md:gap-8">
+    <div className="grid grid-cols-3 md:grid-cols-6 gap-4 md:gap-6">
       {marketingIcons.map((item, index) => {
         const IconComponent = item.icon;
         return (
@@ -39,13 +39,13 @@ const MarketingIcons = memo(() => {
             whileHover="hover"
             initial="rest"
             animate="rest"
-            className="flex flex-col items-center"
+            className="flex flex-col items-center justify-center"
           >
             <motion.div 
               variants={iconHover}
-              className="bg-gray-800 p-2 sm:p-3 md:p-4 rounded-full mb-1 sm:mb-2"
+              className="bg-gray-800 p-3 rounded-full mb-2 w-14 h-14 flex items-center justify-center"
             >
-              <IconComponent className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 lg:w-10 lg:h-10" />
+              <IconComponent className="w-6 h-6" />
             </motion.div>
             <p className="text-xs md:text-sm text-center">{item.name}</p>
           </motion.div>
@@ -144,7 +144,7 @@ export default function Hero() {
               transition={{ duration: 1, delay: 0.5 }}
               className="w-full text-black bg-[#8a9da9] text-center py-2 sm:py-3 px-2 sm:px-4 font-medium tracking-wider text-xs sm:text-sm md:text-base"
             >
-              +++ Email Marketing Agency Based in India +++
+              +++ Email Marketing Agency Based in India +++ 
             </motion.div>
           </div>
         </motion.div>
