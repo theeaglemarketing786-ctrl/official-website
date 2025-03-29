@@ -100,8 +100,10 @@ export async function sendEmail(options: EmailOptions) {
 export function createEmailTemplate(content: string): string {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #333;">
-      <div style="border-bottom: 2px solid #eaeaea; padding-bottom: 20px; margin-bottom: 20px;">
-        <h1 style="color: #000; margin: 0;">Eagle Marketing</h1>
+      <div style="border-bottom: 2px solid #eaeaea; padding-bottom: 20px; margin-bottom: 20px; text-align: center;">
+        <img src="https://res.cloudinary.com/eagle-marketing/image/upload/v1/logo" 
+             alt="Eagle Marketing" 
+             style="max-width: 200px; height: auto;" />
       </div>
       ${content}
       <div style="border-top: 2px solid #eaeaea; padding-top: 20px; margin-top: 20px; font-size: 12px; color: #777;">
