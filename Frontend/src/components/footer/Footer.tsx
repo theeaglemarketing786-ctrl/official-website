@@ -75,31 +75,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter Subscription */}
           <div>
             <h3 className="font-bold text-lg mb-4 text-white">
-              We lift your Business like an Eagle flying high
+              We Lift Your Business to New Heights
             </h3>
             <div className="mt-2">
-              {/* <form className="flex flex-col gap-2">
-                <input
-                  type="email"
-                  placeholder="Your email address"
-                  className="px-4 py-2 rounded-md border focus:outline-none flex-grow"
-                  required
-                />
-                <Button
-                  type="submit"
-                  variant="white"
-                  size="md"
-                  className="w-full md:w-auto"
-                >
-                  Subscribe
-                </Button>
-              </form> */}
-              <p className="text-xs mt-2 text-white">
-                precision-driven email marketing that soars above the rest
+              <p className="text-sm mt-2 text-white leading-relaxed">
+                Eagle Marketing is a results-driven agency specializing in email marketing 
+                strategies that boost engagement, conversions, and customer retention. 
+                We help businesses craft compelling campaigns, optimize deliverability, 
+                and maximize ROI with data-driven solutions.
               </p>
+              <div className="mt-4">
+                <a href="/contact" className="inline-block text-white border border-white px-4 py-2 rounded hover:bg-white hover:text-gray-900 transition-colors duration-300">
+                  Get Started
+                </a>
+              </div>
             </div>
           </div>
         </div>
