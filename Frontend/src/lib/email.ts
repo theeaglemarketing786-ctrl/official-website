@@ -18,6 +18,19 @@ interface EmailOptions {
  * Gets email settings from database or falls back to environment variables
  */
 async function getEmailSettings() {
+  // In development mode, use environment variables directly
+  if (process.env.NODE_ENV === 'development') {
+    console.log('Using development email settings from environment variables');
+    return {
+      host: process.env.EMAIL_SERVER_HOST,
+      port: Number(process.env.EMAIL_SERVER_PORT),
+      secure: process.env.EMAIL_SERVER_SECURE === 'true',
+      user: process.env.EMAIL_SERVER_USER,
+      password: process.env.EMAIL_SERVER_PASSWORD,
+      from: process.env.EMAIL_FROM,
+    };
+  }
+
   try {
     // Connect to MongoDB
     const client = await clientPromise;
@@ -98,14 +111,16 @@ export async function sendEmail(options: EmailOptions) {
  * Creates an HTML email template with consistent styling
  */
 export function createEmailTemplate(content: string): string {
+  const logoUrl = "https://res.cloudinary.com/dp4eekfsh/image/upload/v1743059941/Black_and_White__X_Letter_Digital_Company_Logo_20250215_152846_0001-removebg-preview_1_1_z0pt1i.png";
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #333;">
-      <div style="border-bottom: 2px solid #eaeaea; padding-bottom: 20px; margin-bottom: 20px; text-align: center;">
-        <img src="https://res.cloudinary.com/eagle-marketing/image/upload/v1/logo" 
-             alt="Eagle Marketing" 
-             style="max-width: 200px; height: auto;" />
+      <!-- Logo Header -->
+      <div style="background-color: #000000; padding: 20px; text-align: center;">
+        <img src="${logoUrl}" alt="Eagle Marketing" style="height: 60px; width: auto;" />
       </div>
-      ${content}
+      <div style="padding: 20px 0;">
+        ${content}
+      </div>
       <div style="border-top: 2px solid #eaeaea; padding-top: 20px; margin-top: 20px; font-size: 12px; color: #777;">
         <p>© ${new Date().getFullYear()} Eagle Marketing. All rights reserved.</p>
       </div>

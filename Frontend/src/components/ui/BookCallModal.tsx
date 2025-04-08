@@ -59,6 +59,7 @@ export function BookCallModal({ isOpen, onClose }: BookCallModalProps) {
         isOpen={isOpen} 
         onClose={onClose}
         title="Book a Call"
+        className="z-50" // Add high z-index to ensure modal appears above all content
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
