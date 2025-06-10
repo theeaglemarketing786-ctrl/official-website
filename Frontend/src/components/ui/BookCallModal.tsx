@@ -134,15 +134,23 @@ export function BookCallButton({
   variant?: "primary" | "amber";
   [key: string]: unknown;
 }) {
-  const [showModal, setShowModal] = useState(false);
+  // const [showModal, setShowModal] = useState(false);
+  
+  // Open Cal.com scheduling page
+  const openCalLink = () => {
+    window.open("https://cal.com/eagle-marketing-bzndge/30min", "_blank");
+  };
   
   // Memoize the modal component to prevent unnecessary re-renders
+  // Currently commented out in favor of Cal.com integration
+  /* 
   const modal = showModal && (
     <BookCallModal 
       isOpen={showModal} 
       onClose={() => setShowModal(false)} 
     />
   );
+  */
   
   // If animation props are provided, use motion.div wrapper
   if (animate || Object.keys(motionProps).length > 0) {
@@ -157,12 +165,12 @@ export function BookCallButton({
             variant={variant}
             size="md" 
             className={className}
-            onClick={() => setShowModal(true)}
+            onClick={openCalLink}
           >
             {text}
           </Button>
         </motion.div>
-        {modal}
+        {/* {modal} */}
       </>
     );
   }
@@ -174,11 +182,11 @@ export function BookCallButton({
         variant={variant}
         size="md" 
         className={className}
-        onClick={() => setShowModal(true)}
+        onClick={openCalLink}
       >
         {text}
       </Button>
-      {modal}
+      {/* {modal} */}
     </>
   );
 }
